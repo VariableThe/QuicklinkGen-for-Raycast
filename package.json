@@ -1,0 +1,87 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "quicklinks-ai",
+  "title": "Quicklinks AI",
+  "description": "Generate Raycast Quicklinks from Chromium browser history.",
+  "icon": "command-icon.png",
+  "author": "the_variable",
+  "license": "MIT",
+  "categories": [
+    "Productivity",
+    "Developer Tools"
+  ],
+  "main": "src/ui/commands.tsx",
+  "commands": [
+    {
+      "name": "generate-quicklinks",
+      "title": "Generate Quicklinks",
+      "description": "Rank Chromium history and export Raycast Quicklinks",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "frequencyWeight",
+      "title": "Frequency Weight",
+      "description": "How much visit count contributes to ranking.",
+      "type": "textfield",
+      "default": "0.45",
+      "required": true
+    },
+    {
+      "name": "recencyWeight",
+      "title": "Recency Weight",
+      "description": "How much last visit date contributes to ranking.",
+      "type": "textfield",
+      "default": "0.3",
+      "required": true
+    },
+    {
+      "name": "typedWeight",
+      "title": "Typed Visit Weight",
+      "description": "How much typed count contributes to ranking.",
+      "type": "textfield",
+      "default": "0.2",
+      "required": true
+    },
+    {
+      "name": "repeatUsageWeight",
+      "title": "Repeat Usage Weight",
+      "description": "How much cross-profile repeat usage contributes to ranking.",
+      "type": "textfield",
+      "default": "0.05",
+      "required": true
+    },
+    {
+      "name": "ignoreHosts",
+      "title": "Ignore Hosts",
+      "description": "Comma-separated hosts to ignore, for example facebook.com,twitter.com.",
+      "type": "textfield",
+      "required": false
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.92.0",
+    "@raycast/utils": "^1.17.0",
+    "better-sqlite3": "^12.11.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "eslint": "^8.57.1",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "scripts": {
+    "dev": "ray develop",
+    "build": "ray build",
+    "lint": "ray lint",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  }
+}
