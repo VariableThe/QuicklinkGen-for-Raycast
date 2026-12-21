@@ -38,10 +38,10 @@ Raycast will open the extension in development mode. Run **Generate Quicklinks**
 After saving Raycast Quicklinks JSON:
 
 1. Open Raycast.
-2. Go to **Settings > Extensions > Quicklinks**.
-3. Use Raycast's Quicklinks import option and select the saved JSON file.
+2. Run the **Import Quicklinks** command from the root search.
+3. Select the saved JSON file. The file is a top-level array of `{ "name", "link" }` objects, the format Raycast's import expects.
 
-If your Raycast version does not expose import in that location, copy entries from the preview and create Quicklinks manually.
+If your Raycast version does not have the Import Quicklinks command, copy entries from the preview and create Quicklinks manually.
 
 ## Development
 

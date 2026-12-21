@@ -5,9 +5,8 @@ export type Quicklink = {
   link: string;
 };
 
-export type RaycastQuicklinksExport = {
-  quicklinks: Quicklink[];
-};
+// Raycast's Import Quicklinks command reads a top-level array of { name, link } objects.
+export type RaycastQuicklinksExport = Quicklink[];
 
 export function generateQuicklinks(entries: ScoredHistoryEntry[]): Quicklink[] {
   return entries.map((entry) => ({
@@ -19,7 +18,7 @@ export function generateQuicklinks(entries: ScoredHistoryEntry[]): Quicklink[] {
 export function generateRaycastQuicklinksExport(
   entries: ScoredHistoryEntry[],
 ): RaycastQuicklinksExport {
-  return { quicklinks: generateQuicklinks(entries) };
+  return generateQuicklinks(entries);
 }
 
 export function generateQuicklinkName(entry: ScoredHistoryEntry): string {

@@ -8,6 +8,7 @@ import {
   Icon,
   List,
   Toast,
+  environment,
   open,
   showToast,
 } from "@raycast/api";
@@ -98,7 +99,7 @@ export default function GenerateQuicklinksCommand() {
   }
 
   async function saveSelectedExport(format: ExportFormat) {
-    const filePath = await saveExport(selectedEntries, format);
+    const filePath = await saveExport(selectedEntries, format, environment.supportPath);
     await showToast({ style: Toast.Style.Success, title: "Saved export", message: filePath });
   }
 
