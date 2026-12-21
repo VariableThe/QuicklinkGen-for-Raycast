@@ -1,10 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
 import { generateRaycastQuicklinksExport } from "../src/quicklinks/generator";
 import type { ScoredHistoryEntry } from "../src/history/types";
-import { serializeExport } from "../src/quicklinks/exporter";
-
-// The real export serializer is also used by the Copy and Save actions.
-vi.mock("@raycast/api", () => ({ environment: {} }));
+import { saveExport, serializeExport } from "../src/quicklinks/exporter";
 
 describe("generateRaycastQuicklinksExport", () => {
   it("produces the top-level array of { name, link } objects that Import Quicklinks reads", () => {
@@ -26,10 +26,23 @@ describe("serializeExport", () => {
   it("writes import-ready JSON, including an empty export", () => {
     const text = serializeExport(entries, "raycast-json");
     expect(text.endsWith("\n")).toBe(true);
-    expect(JSON.parse(text)).toEqual([
-      { name: "Guide", link: "https://example.invalid/guide" },
-    ]);
+    expect(JSON.parse(text)).toEqual([{ name: "Guide", link: "https://example.invalid/guide" }]);
     expect(JSON.parse(serializeExport([], "raycast-json"))).toEqual([]);
+  });
+
+  it("saves the exact import-ready JSON to disk", async () => {
+    const temp = await fs.mkdtemp(path.join(os.tmpdir(), "quicklinks-export-test-"));
+    const directory = path.join(temp, "support folder");
+    try {
+      const file = await saveExport(entries, "raycast-json", directory);
+      expect(path.dirname(file)).toBe(directory);
+      expect(path.extname(file)).toBe(".json");
+      expect(JSON.parse(await fs.readFile(file, "utf8"))).toEqual([
+        { name: "Guide", link: "https://example.invalid/guide" },
+      ]);
+    } finally {
+      await fs.rm(temp, { recursive: true, force: true });
+    }
   });
 
   it("keeps generic JSON and CSV separate from Raycast's import schema", () => {

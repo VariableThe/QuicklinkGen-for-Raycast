@@ -1,6 +1,5 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { environment } from "@raycast/api";
 import { ScoredHistoryEntry } from "../history/types";
 import { generateQuicklinks, generateRaycastQuicklinksExport } from "./generator";
 
@@ -20,12 +19,10 @@ export function serializeExport(entries: ScoredHistoryEntry[], format: ExportFor
 export async function saveExport(
   entries: ScoredHistoryEntry[],
   format: ExportFormat,
+  directory: string,
 ): Promise<string> {
-  await fs.mkdir(environment.supportPath, { recursive: true });
-  const filePath = path.join(
-    environment.supportPath,
-    `quicklinks-ai-${timestamp()}.${extensionFor(format)}`,
-  );
+  await fs.mkdir(directory, { recursive: true });
+  const filePath = path.join(directory, `quicklinks-ai-${timestamp()}.${extensionFor(format)}`);
   await fs.writeFile(filePath, serializeExport(entries, format), "utf8");
   return filePath;
 }
